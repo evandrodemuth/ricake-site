@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RiCake | Bolos Incríveis por Henrique Miranda</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            light: '#FFF5F0',    // Creme suave
+                            accent: '#D97757',   // Caramelo/Pêssego escuro
+                            dark: '#4A3022',     // Chocolate
+                            text: '#2D1F17',     // Texto base
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        html { scroll-behavior: smooth; }
+        .cake-card:hover .cake-img { transform: scale(1.05); }
+        .cake-img { transition: transform 0.5s ease; }
+    </style>
+</head>
+<body class="bg-brand-light text-brand-text font-sans antialiased">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full bg-brand-light/90 backdrop-blur-md z-50 border-b border-brand-dark/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <i data-lucide="cake" class="text-brand-accent h-8 w-8"></i>
+                    <span class="font-serif font-bold text-2xl text-brand-dark tracking-tight">RiCake</span>
+                </div>
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#sobre" class="text-brand-text hover:text-brand-accent transition-colors font-medium">Sobre Henrique</a>
+                    <a href="#bolos" class="text-brand-text hover:text-brand-accent transition-colors font-medium">Nossos Bolos</a>
+                    <a href="#encomendar" class="bg-brand-accent hover:bg-brand-dark text-white px-6 py-2.5 rounded-full transition-all shadow-md font-medium flex items-center gap-2">
+                        Fazer Encomenda
+                    </a>
+                </div>
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-brand-dark hover:text-brand-accent focus:outline-none">
+                        <i data-lucide="menu" class="h-6 w-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-brand-dark/5">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 shadow-lg">
+                <a href="#sobre" class="block px-3 py-2 text-base font-medium text-brand-text hover:text-brand-accent hover:bg-brand-light rounded-md">Sobre</a>
+                <a href="#bolos" class="block px-3 py-2 text-base font-medium text-brand-text hover:text-brand-accent hover:bg-brand-light rounded-md">Nossos Bolos</a>
+                <a href="#encomendar" class="block px-3 py-2 text-base font-medium text-brand-accent font-bold hover:bg-brand-light rounded-md">Fazer Encomenda</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
+                
+                <!-- Text Content -->
+                <div class="w-full lg:w-1/2 text-center lg:text-left space-y-8 z-10">
+                    <div class="inline-block px-4 py-1.5 rounded-full bg-brand-accent/10 text-brand-accent font-medium text-sm tracking-wide mb-2 border border-brand-accent/20">
+                        Talento aos 13 anos ✨
+                    </div>
+                    <h1 class="text-5xl lg:text-7xl font-serif font-bold text-brand-dark leading-tight">
+                        Bolos Incríveis e <br/><span class="text-brand-accent italic">Deliciosos</span>
+                    </h1>
+                    <p class="text-lg lg:text-xl text-brand-text/80 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Bem-vindo ao <strong>ricake.com.br</strong>! Descubra os sabores únicos e a arte em confeitaria criados pelo jovem talento Henrique Miranda.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
+                        <button onclick="fazerEncomenda()" class="w-full sm:w-auto px-8 py-4 bg-[#25D366] hover:bg-[#20bd5c] text-white rounded-full font-semibold transition-all transform hover:-translate-y-1 shadow-lg shadow-[#25D366]/30 flex items-center justify-center gap-3 text-lg">
+                            <i data-lucide="message-circle" class="h-6 w-6"></i>
+                            Encomendar no WhatsApp
+                        </button>
+                        <a href="#bolos" class="w-full sm:w-auto px-8 py-4 bg-transparent border-2 border-brand-dark/20 text-brand-dark hover:border-brand-dark rounded-full font-semibold transition-all text-center">
+                            Ver o Menu
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Image/Avatar -->
+                <div class="w-full lg:w-1/2 relative flex justify-center mt-10 lg:mt-0">
+                    <!-- Decorative background elements -->
+                    <div class="absolute inset-0 bg-brand-accent/10 rounded-full blur-3xl transform scale-110 -z-10"></div>
+                    <div class="absolute top-10 right-10 w-24 h-24 bg-brand-light rounded-full border-4 border-white shadow-xl flex items-center justify-center -z-0 animate-bounce" style="animation-duration: 3s;">
+                        <i data-lucide="star" class="h-10 w-10 text-brand-accent fill-brand-accent"></i>
+                    </div>
+                    
+                    <!-- Avatar Image -->
+                    <div class="relative w-72 h-72 sm:w-96 sm:h-96 rounded-full border-8 border-white shadow-2xl overflow-hidden bg-[#f1f1f1] flex-shrink-0">
+                        <img src="https://snqswlfnfwthwdporkuw.supabase.co/storage/v1/object/public/misc/ricake.png" alt="Henrique Miranda" class="w-full h-full object-contain p-2 sm:p-4">
+                    </div>
+                    
+                    <!-- Floating badge -->
+                    <div class="absolute bottom-4 left-4 sm:bottom-10 sm:-left-6 bg-white py-3 px-6 rounded-2xl shadow-xl border border-brand-dark/5 flex items-center gap-4">
+                        <div class="bg-brand-accent/20 p-2 rounded-full">
+                            <i data-lucide="award" class="h-6 w-6 text-brand-accent"></i>
+                        </div>
+                        <div class="text-left">
+                            <p class="text-xs text-brand-text/60 font-semibold uppercase tracking-wider">Chef Confeiteiro</p>
+                            <p class="font-bold text-brand-dark">Henrique, 13</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="sobre" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="w-full md:w-1/2 space-y-6">
+                    <h2 class="text-4xl font-serif font-bold text-brand-dark">A Paixão Pela <span class="text-brand-accent">Confeitaria</span></h2>
+                    <p class="text-lg text-brand-text/80 leading-relaxed">
+                        Aos 13 anos, muitos estão apenas descobrindo seus hobbies, mas <strong>Henrique Miranda</strong> já encontrou sua verdadeira vocação. O que começou como uma brincadeira na cozinha de casa rapidamente se transformou em um talento inegável.
+                    </p>
+                    <p class="text-lg text-brand-text/80 leading-relaxed">
+                        Na <strong>RiCake</strong>, cada bolo é uma obra de arte. Henrique combina ingredientes de primeiríssima qualidade com uma técnica surpreendente para a sua idade, resultando em bolos que não são apenas lindos de se ver, mas absolutamente deliciosos de se provar.
+                    </p>
+                    <div class="pt-4 flex gap-6">
+                        <div class="text-center">
+                            <p class="text-3xl font-bold text-brand-accent">100%</p>
+                            <p class="text-sm font-medium text-brand-text/60 mt-1">Artesanal</p>
+                        </div>
+                        <div class="w-px bg-brand-dark/10"></div>
+                        <div class="text-center">
+                            <p class="text-3xl font-bold text-brand-accent">13</p>
+                            <p class="text-sm font-medium text-brand-text/60 mt-1">Anos de Talento</p>
+                        </div>
+                        <div class="w-px bg-brand-dark/10"></div>
+                        <div class="text-center">
+                            <p class="text-3xl font-bold text-brand-accent"><i data-lucide="heart" class="inline h-8 w-8 fill-brand-accent"></i></p>
+                            <p class="text-sm font-medium text-brand-text/60 mt-1">Feito com Amor</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="w-full md:w-1/2 grid grid-cols-2 gap-4">
+                    <img src="https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Bolo detalhado" class="rounded-2xl shadow-md h-64 object-cover w-full transform translate-y-8">
+                    <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Preparando bolo" class="rounded-2xl shadow-md h-64 object-cover w-full">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu / Gallery Section -->
+    <section id="bolos" class="py-24 bg-brand-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <h2 class="text-4xl lg:text-5xl font-serif font-bold text-brand-dark">Nossas <span class="text-brand-accent italic">Especialidades</span></h2>
+                <p class="text-lg text-brand-text/70">Conheça alguns dos sabores mais pedidos pelos nossos clientes. Todos feitos artesanalmente pelo Henrique.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                <!-- Cake 1 -->
+                <div class="cake-card bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all border border-brand-dark/5 group">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Bolo de Chocolate Intenso" class="cake-img w-full h-full object-cover">
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur text-brand-dark text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">Mais Vendido</div>
+                    </div>
+                    <div class="p-8 space-y-4">
+                        <h3 class="text-2xl font-serif font-bold text-brand-dark group-hover:text-brand-accent transition-colors">Chocolate Supremo</h3>
+                        <p class="text-brand-text/70 text-sm leading-relaxed">Massa super úmida de cacau 100%, com recheio cremoso de brigadeiro gourmet e cobertura de ganache rústico.</p>
+                        <button onclick="fazerEncomenda('Chocolate Supremo')" class="text-brand-accent font-semibold flex items-center gap-2 hover:gap-3 transition-all mt-4">
+                            Encomendar este <i data-lucide="arrow-right" class="h-4 w-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Cake 2 -->
+                <div class="cake-card bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all border border-brand-dark/5 group">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Bolo Red Velvet" class="cake-img w-full h-full object-cover">
+                    </div>
+                    <div class="p-8 space-y-4">
+                        <h3 class="text-2xl font-serif font-bold text-brand-dark group-hover:text-brand-accent transition-colors">Red Velvet Especial</h3>
+                        <p class="text-brand-text/70 text-sm leading-relaxed">Aquele clássico irresistível! Massa aveludada vermelha com o tradicional e leve recheio de cream cheese com baunilha.</p>
+                        <button onclick="fazerEncomenda('Red Velvet Especial')" class="text-brand-accent font-semibold flex items-center gap-2 hover:gap-3 transition-all mt-4">
+                            Encomendar este <i data-lucide="arrow-right" class="h-4 w-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Cake 3 -->
+                <div class="cake-card bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all border border-brand-dark/5 group">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1535141192574-5d4897c12636?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Bolo de Frutas Frescas" class="cake-img w-full h-full object-cover">
+                    </div>
+                    <div class="p-8 space-y-4">
+                        <h3 class="text-2xl font-serif font-bold text-brand-dark group-hover:text-brand-accent transition-colors">Naked Cake de Frutas</h3>
+                        <p class="text-brand-text/70 text-sm leading-relaxed">Massa de baunilha amanteigada com recheio de ninho trufado, decorado com uma seleção de frutas frescas da estação.</p>
+                        <button onclick="fazerEncomenda('Naked Cake de Frutas')" class="text-brand-accent font-semibold flex items-center gap-2 hover:gap-3 transition-all mt-4">
+                            Encomendar este <i data-lucide="arrow-right" class="h-4 w-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-16 text-center">
+                <p class="text-brand-text/60 italic mb-6">Todos os bolos podem ser personalizados para sua festa!</p>
+                <button onclick="fazerEncomenda()" class="inline-flex items-center gap-2 px-8 py-4 bg-brand-dark text-white rounded-full font-semibold hover:bg-brand-accent transition-all shadow-lg">
+                    <i data-lucide="book-open" class="h-5 w-5"></i>
+                    Solicitar Cardápio Completo
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="encomendar" class="py-20 bg-brand-dark relative overflow-hidden">
+        <!-- Decoration -->
+        <div class="absolute inset-0 opacity-10" style="background-image: url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'#ffffff\' fill-opacity=\'1\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+        
+        <div class="max-w-4xl mx-auto px-4 relative z-10 text-center space-y-8">
+            <h2 class="text-4xl md:text-5xl font-serif font-bold text-white">Pronto para adoçar o seu dia?</h2>
+            <p class="text-xl text-brand-light/80 font-light">
+                As vagas semanais do Henrique são limitadas para garantir a máxima qualidade de cada bolo. Reserve o seu com antecedência.
+            </p>
+            <div class="pt-6">
+                <button onclick="fazerEncomenda()" class="px-10 py-5 bg-[#25D366] hover:bg-[#20bd5c] text-white rounded-full font-bold text-xl transition-all transform hover:scale-105 shadow-2xl flex items-center justify-center gap-3 mx-auto">
+                    <i data-lucide="message-circle" class="h-8 w-8"></i>
+                    Chamar no WhatsApp
+                </button>
+            </div>
+            <p class="text-sm text-brand-light/50 mt-4">Atendimento de Segunda a Sábado, das 09h às 18h.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brand-light pt-16 pb-8 border-t border-brand-dark/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center space-y-6 text-center">
+            <div class="flex items-center gap-2 opacity-80">
+                <i data-lucide="cake" class="text-brand-dark h-8 w-8"></i>
+                <span class="font-serif font-bold text-2xl text-brand-dark tracking-tight">RiCake</span>
+            </div>
+            <p class="text-brand-text/70 max-w-md">
+                Bolos artesanais feitos com paixão, talento e muita dedicação pelo Chef Henrique Miranda.
+            </p>
+            <div class="flex gap-4 pt-2">
+                <a href="#" class="p-2 bg-brand-dark/5 hover:bg-brand-accent/20 rounded-full text-brand-dark transition-colors">
+                    <i data-lucide="instagram" class="h-5 w-5"></i>
+                </a>
+                <a href="#" class="p-2 bg-brand-dark/5 hover:bg-brand-accent/20 rounded-full text-brand-dark transition-colors">
+                    <i data-lucide="facebook" class="h-5 w-5"></i>
+                </a>
+            </div>
+            <div class="w-full border-t border-brand-dark/10 pt-8 mt-8 flex flex-col md:flex-row justify-between items-center text-sm text-brand-text/50">
+                <p>&copy; 2026 ricake.com.br. Todos os direitos reservados.</p>
+                <p class="mt-2 md:mt-0">Desenvolvido com ❤️ para o Henrique</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        // WhatsApp Integration Function
+        function fazerEncomenda(boloEspecifico = null) {
+            // Número de telefone do Henrique
+            const telefone = "5511991225623"; 
+            
+            // A mensagem padrão exata solicitada
+            let mensagem = "Olá, eu estava no seu site e fiquei interessado nos bolos 🍰. Gostaria de fazer uma encomenda";
+            
+            // Adiciona qual bolo a pessoa clicou (se clicou em um específico)
+            if (boloEspecifico) {
+                mensagem += ` do sabor: *${boloEspecifico}*.`;
+            }
+
+            // Codifica a mensagem para formato de URL
+            const url = `https://wa.me/${telefone}?text=${encodeURIComponent(mensagem)}`;
+            
+            // Abre o WhatsApp em uma nova aba
+            window.open(url, '_blank');
+        }
+    </script>
+</body>
+</html>
